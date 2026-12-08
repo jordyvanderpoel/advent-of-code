@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Input;
 
+use OutOfBoundsException;
+use RuntimeException;
+
 final readonly class Input
 {
     public function __construct(private string $contents)
@@ -13,7 +16,7 @@ final readonly class Input
     public static function fromFile(string $path): self
     {
         if (!is_file($path)) {
-            throw new \RuntimeException(\sprintf('Input file not found: %s', $path));
+            throw new RuntimeException(sprintf('Input file not found: %s', $path));
         }
 
         return new self(file_get_contents($path));
@@ -46,6 +49,20 @@ final readonly class Input
         preg_match_all('/-?\d+/', $this->contents, $matches);
 
         return array_map(intval(...), $matches[0]);
+    }
+
+    /** Value of a "Key: value" line, matching the key case-insensitively. */
+    public function get(string $key): string
+    {
+        foreach ($this->lines() as $line) {
+            $parts = explode(':', $line, 2);
+
+            if (2 === count($parts) && 0 === strcasecmp(trim($parts[0]), trim($key))) {
+                return trim($parts[1]);
+            }
+        }
+
+        throw new OutOfBoundsException(sprintf('Key not found in input: %s', $key));
     }
 
     /** @return list<string> Chunks separated by blank lines. */
