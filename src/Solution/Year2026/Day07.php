@@ -44,7 +44,7 @@ final class Day07 implements SolutionInterface
     {
         $instructions = [];
 
-        foreach ($input->lines() as $line) {
+        foreach ($input->lines(skipBlank: true) as $line) {
             if (preg_match('/^(\w+) is at (-?\d+),(-?\d+)$/', $line, $m)) {
                 $instructions[$m[1]] = ['type' => 'at', 'at' => new Coordinate((int) $m[2], (int) $m[3])];
             } elseif (preg_match('/^(\w+) is ([+-]\d+),([+-]\d+) from (\w+)$/', $line, $m)) {

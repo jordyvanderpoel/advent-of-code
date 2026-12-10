@@ -24,7 +24,7 @@ final class Day04 implements SolutionInterface
 
     public function solvePart2(Input $input): string|int
     {
-        $barcode = str_split(implode('', $input->lines()));
+        $barcode = str_split(implode('', $input->lines(skipBlank: true)));
 
         return $this->minInstructions($barcode);
     }

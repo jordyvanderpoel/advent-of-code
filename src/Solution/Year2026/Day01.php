@@ -26,7 +26,7 @@ final class Day01 implements SolutionInterface
      */
     private function multiplyTopThree(Input $input, callable $compareCounts): int
     {
-        $counts = array_count_values(array_map(intval(...), $input->lines()));
+        $counts = array_count_values(array_map(intval(...), $input->lines(skipBlank: true)));
         uasort($counts, $compareCounts);
 
         return (int) array_product(array_slice(array_keys($counts), 0, 3));

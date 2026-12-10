@@ -11,7 +11,7 @@ final class Day06 implements SolutionInterface
 {
     public function solvePart1(Input $input): string|int
     {
-        $instructions = $input->lines();
+        $instructions = $input->lines(skipBlank: true);
 
         $connections = [];
 
